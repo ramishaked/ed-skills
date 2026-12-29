@@ -7,7 +7,7 @@
 :root{
   --ground:#eceff5; --tile:#ffffff; --tile-2:#f5f7fb; --ink:#0e1430; --muted:#4f5876; --line:#d7dce7;
   --accent:#2443e0; --accent-ink:#ffffff; --accent-soft:#e6eafc; --accent-deep:#1a31a8;
-  --dark:#0e1430; --dark-ink:#ffffff;
+  --dark:#0e1430; --dark-ink:#ffffff; --focus:#0d7f3a;
   --shadow:0 1px 0 #d4d9e4,0 10px 30px rgba(14,20,48,.08);
   --f-display:"Secular One","Heebo",sans-serif;
   --f-body:"Heebo","Segoe UI","Arial Hebrew",sans-serif;
@@ -17,7 +17,7 @@
 :root[data-theme="dark"]{
   --ground:#0c1020; --tile:#161c33; --tile-2:#1c2340; --ink:#eef1fb; --muted:#a3abc8; --line:#2a3255;
   --accent:#5b76ff; --accent-ink:#0c1020; --accent-soft:#1e2751; --accent-deep:#8ea0ff;
-  --dark:#eef1fb; --dark-ink:#0c1020;
+  --dark:#eef1fb; --dark-ink:#0c1020; --focus:#15803d;
   --shadow:0 1px 0 #0a0d1a,0 10px 30px rgba(0,0,0,.35); color-scheme:dark}
 
 *{box-sizing:border-box}
@@ -61,8 +61,6 @@ h1{font-family:var(--f-display);font-weight:400;font-size:clamp(1.9rem,4vw,2.7re
 
 /* filters */
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:22px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ground);padding-block:10px}
-.pill{height:42px;padding:0 20px;border-radius:21px;border:0;background:var(--tile);font-weight:700;font-size:.98rem;cursor:pointer;box-shadow:0 1px 0 var(--line)}
-.pill[aria-pressed="true"]{background:var(--ink);color:var(--ground)}
 .sep{width:1px;height:26px;background:var(--line);margin-inline:4px}
 .catbtn{height:42px;padding:0 16px 0 14px;border-radius:21px;border:1.5px solid var(--line);background:var(--tile);font-weight:700;font-size:.95rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px;max-width:100%}
 .catbtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -117,7 +115,48 @@ section.group{margin-top:28px}
 .tile.moe:hover{box-shadow:inset 0 0 0 2px var(--accent),var(--shadow)}
 .tile.moe .t-name{padding-inline-end:34px}
 .o-moe{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:700}
-.legend{display:inline-flex;align-items:center;gap:6px;font-size:.88rem;font-weight:600;color:var(--muted);margin-inline-start:auto}
+.legend{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;font-size:.88rem;font-weight:600;color:var(--muted);margin-inline-start:auto}
+.star{display:block;fill:#f6b21b;stroke:#c98a00;stroke-width:1.2;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.tile .focus-tag{position:absolute;top:13px;inset-inline-end:14px}
+.tile.starred .t-name{padding-inline-end:34px}
+.tile.starred.moe .moe-ico{inset-inline-end:46px}
+.tile.starred.moe .t-name{padding-inline-end:66px}
+.tile.focus .star{fill:#ffd55e;stroke:none}
+.open .focus-tag{display:inline-block;margin-inline-start:12px;vertical-align:.12em}
+.open .star{width:30px;height:30px;fill:#ffd55e;stroke:none}
+.stage-lbl .star{width:20px;height:20px}
+.tile.focus,.tile.focus.moe{background:var(--focus);color:#fff;box-shadow:none}
+.tile.focus:hover,.tile.focus.moe:hover{box-shadow:var(--shadow)}
+.tile.focus .t-def{color:rgba(255,255,255,.88)}
+.stage-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tip{position:relative;display:inline-flex;margin-inline-end:4px}
+.stage-lbl{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0;border:0;background:none;color:inherit;font-weight:700;font-size:.95rem;cursor:help;text-decoration:underline dotted;text-decoration-color:var(--muted);text-underline-offset:5px}
+.tip-b{position:absolute;top:calc(100% + 4px);inset-inline-start:0;z-index:30;width:max-content;max-width:min(300px,calc(100vw - 48px));padding:10px 14px;border-radius:12px;background:var(--ink);color:var(--ground);font-size:.9rem;font-weight:600;line-height:1.5;box-shadow:0 10px 30px rgba(14,20,48,.25);visibility:hidden;opacity:0;transition:opacity .12s;pointer-events:none}
+.tip:hover .tip-b,.tip:focus-within .tip-b{visibility:visible;opacity:1}
+.stage{min-height:42px;padding:0 16px;border-radius:21px;border:1.5px solid var(--line);background:var(--tile);font-weight:700;font-size:.95rem;cursor:pointer}
+.stage:hover{border-color:var(--focus)}
+.stage[aria-pressed="true"]{background:var(--focus);border-color:var(--focus);color:#fff}
+.fwin-btn{min-height:42px;padding:0 12px;border:0;background:none;color:var(--accent);font-weight:700;font-size:.95rem;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.fwin{position:fixed;inset-inline-end:20px;bottom:20px;z-index:40;width:min(540px,calc(100vw - 32px));max-height:calc(100vh - 40px);overflow:auto;background:var(--tile);color:var(--ink);border-radius:24px;border:1px solid var(--line);box-shadow:0 24px 70px rgba(14,20,48,.28)}
+.fwin[hidden]{display:none}
+.fwin-h{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px 10px;cursor:move;touch-action:none;user-select:none}
+.fwin-h h2{font-family:var(--f-display);font-weight:400;font-size:1.35rem;line-height:1.15;margin:0}
+.fwin table{width:100%;border-collapse:collapse}
+.fwin th,.fwin td{text-align:start;vertical-align:middle;padding:10px 20px;border-top:1px solid var(--line)}
+.fwin th{width:122px;padding-inline-end:0}
+.fwin tr.on th,.fwin tr.on td{background:color-mix(in srgb,var(--focus) 13%,var(--tile))}
+.f-stage{border:0;background:none;padding:6px 0;font-weight:800;font-size:.98rem;text-align:start;cursor:pointer}
+.f-stage:hover{text-decoration:underline;text-underline-offset:4px}
+.f-list{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0;align-items:center}
+.f-skill{min-height:34px;padding:3px 12px;border-radius:17px;border:0;background:var(--ground);font-weight:600;font-size:.92rem;cursor:pointer;text-align:start}
+.f-skill:hover{background:var(--accent-soft)}
+.f-join{display:inline-flex;align-items:center;gap:.28em;padding:0 12px;cursor:default}
+.f-join:hover{background:var(--ground)}
+.f-join button{min-height:34px;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.f-join button:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.f-part{font-size:.85rem;color:var(--muted)}
+.fwin-n{margin:0;padding:12px 20px 18px;border-top:1px solid var(--line);font-size:.86rem;line-height:1.55;color:var(--muted)}
 .t-name{font-family:var(--f-display);font-size:1.6rem;line-height:1.08;text-wrap:balance}
 .t-def{font-size:.9rem;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0}
 .t-meta{margin-top:auto;font-size:.88rem;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -140,8 +179,58 @@ section.group{margin-top:28px}
 .kid p{margin:8px 0 0;font-weight:400;font-size:.92rem;color:var(--ink)}
 .kid .sub-kids{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:6px}
 .kid .sub-kids li{font-weight:500;font-size:.92rem;color:var(--ink)}
-.kid.flash{animation:flash 1.8s ease}
 @keyframes flash{0%,45%{box-shadow:0 0 0 4px #ffd166}100%{box-shadow:none}}
+/* step matrix: a row per core ability, a column per maturity level */
+.open.wide{grid-column:1/-1;grid-row:auto}
+.o-acts{display:flex;gap:10px;align-items:center;flex:none}
+.steps-ico{width:40px;height:40px;border-radius:12px;border:2px solid color-mix(in srgb,var(--accent-ink) 40%,transparent);background:none;color:inherit;cursor:pointer;display:grid;place-items:center}
+.steps-ico:hover{background:color-mix(in srgb,var(--accent-ink) 14%,transparent)}
+.steps-ico[aria-expanded="true"]{background:var(--accent-ink);border-color:var(--accent-ink);color:var(--accent)}
+.o-acts .tip{margin:0}
+.o-acts .tip-b{inset-inline:auto 0;white-space:nowrap}
+.o-acts .tip:not(:hover):not(:has(:focus-visible)) .tip-b{visibility:hidden;opacity:0}
+.mx-head{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;justify-content:space-between}
+.mx-head .o-lbl{margin:0 0 8px}
+.bands{display:flex;flex-wrap:wrap;gap:8px}
+.band{min-height:44px;padding:0 18px;border-radius:22px;border:2px solid color-mix(in srgb,var(--accent-ink) 45%,transparent);background:none;font-weight:700;font-size:.95rem;cursor:pointer}
+.band:hover{background:color-mix(in srgb,var(--accent-ink) 14%,transparent)}
+.band[aria-pressed="true"]{background:var(--accent-ink);border-color:var(--accent-ink);color:var(--accent)}
+.open :focus-visible{outline-color:var(--accent-ink)}
+.mx-box{background:var(--tile);color:var(--ink);border-radius:22px;padding:10px}
+.mx-box :focus-visible{outline-color:var(--accent)}
+.mx{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}
+.mx th,.mx td{text-align:start;vertical-align:top;padding:16px 14px}
+.mx thead th{padding-block:12px;font-family:var(--f-display);font-weight:400;font-size:1.25rem;line-height:1.15;vertical-align:bottom}
+.mx thead th.c0{width:17%;font-family:var(--f-body);font-weight:700;font-size:.88rem;color:var(--muted)}
+.mx tbody th,.mx tbody td{border-top:1px solid var(--line)}
+.mx tbody th{font-weight:400}
+.mx .ab b{display:block;font-family:var(--f-display);font-weight:400;font-size:1.15rem;line-height:1.2}
+.mx .ab summary{cursor:pointer;font-size:.86rem;font-weight:700;color:var(--accent);padding:6px 0;text-decoration:underline;text-underline-offset:4px;list-style:none}
+.mx .ab summary::-webkit-details-marker{display:none}
+.mx .ab p{margin:0;font-size:.88rem;line-height:1.55;color:var(--muted)}
+.mx .st{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-size:.96rem;line-height:1.5}
+.mx .st li+li{padding-top:12px;border-top:1px dashed color-mix(in srgb,var(--ink) 22%,transparent)}
+.mx .goal{background:var(--accent-soft)}
+.mx thead .goal{border-radius:16px 16px 0 0}
+.mx tbody tr:last-child .goal{border-radius:0 0 16px 16px}
+.mx .goal .st{font-weight:500}
+.goal-tag{display:inline-block;margin-bottom:6px;background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:2px 12px;font-family:var(--f-body);font-size:.8rem;font-weight:700;line-height:1.6}
+.mx .lv{display:none}
+.mx-note{margin:0;font-size:.95rem;font-weight:600;line-height:1.6}
+.kid.flash,.mx tr.flash th{animation:flash 1.8s ease}
+@media (max-width:860px){
+  .mx,.mx tbody,.mx tr,.mx th,.mx td{display:block;width:auto}
+  .mx thead{display:none}
+  .mx tbody tr{padding-block:6px 10px}
+  .mx tbody tr+tr{border-top:1px solid var(--line)}
+  .mx tbody th,.mx tbody td{border-top:0;padding:10px 12px}
+  .mx .ab b{font-size:1.35rem}
+  .mx tbody tr .goal,.mx tbody tr:last-child .goal{border-radius:16px}
+  .mx .lv{display:flex;gap:8px;align-items:center;font-size:.86rem;font-weight:800;color:var(--muted);margin-bottom:4px}
+  .mx .goal .lv{color:var(--ink)}
+  .mx .lv .goal-tag{margin:0}
+  .mx .st{gap:8px}.mx .st li+li{padding-top:8px}
+}
 .rels{display:grid;gap:12px}
 .rel-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .rel-row h5{margin:0;font-size:.9rem;font-weight:700;min-width:110px;opacity:.85}
@@ -182,6 +271,10 @@ footer{margin-top:48px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:
   .tbtn.icon{flex:0 0 44px;width:44px}
   .count{margin-inline-start:0;width:100%}
   .bar{position:static}
+  .fwin{inset-inline:8px;bottom:8px;width:auto;max-height:70vh}
+  .fwin th,.fwin td{padding:8px 14px}
+  .fwin th{width:96px;padding-inline-end:0}
+  .fwin-h{cursor:default;touch-action:auto;padding:14px 14px 8px}
 
   .open{scroll-margin-top:12px}
 }
@@ -214,9 +307,7 @@ footer{margin-top:48px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:
   <p class="lede">כל המיומנויות והערכים של דמות הבוגר, לצד כשירויות וערכים ממסגרות משלימות. לחצו על אריח כדי לפתוח אותו: הגדרה, יכולות ליבה וקשרים לפריטים אחרים.</p>
 
   <div class="bar">
-    <button type="button" class="pill" data-kind="all" aria-pressed="true">הכול</button>
-    <button type="button" class="pill" data-kind="skill" aria-pressed="false">מיומנויות</button>
-    <button type="button" class="pill" data-kind="value" aria-pressed="false">ערכים</button>
+    <div class="stage-row" role="group" aria-labelledby="stageLbl"><span class="tip"><button type="button" class="stage-lbl" id="stageLbl" aria-describedby="stageTip"><svg class="star" fill="#f6b21b" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.6 1.1 6.45L12 17.45 6.2 20.5l1.1-6.45-4.7-4.6 6.5-.95z"/></svg>במיקוד לתשפ"ז-תשפ"ח</button><span class="tip-b" id="stageTip" role="tooltip">בהתאם לבחירת המנהלים בסדנה שהתקיימה בתאריך 20.10.2026</span></span><span id="stages" style="display:contents"></span><button type="button" class="fwin-btn" id="fwinBtn" aria-expanded="false" aria-controls="fwin">הטבלה המלאה</button></div>
     <button type="button" class="catbtn" id="catBtn" aria-expanded="false" aria-controls="cats"><span id="catBtnLbl">כל הקטגוריות</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
     <span class="legend"><svg class="moe-ico" width="21" height="21" viewBox="-1.6 -1.6 27.2 27.2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="#4FADC2"/><circle cx="18.15" cy="5.85" r="3" fill="#9DBE3A"/><circle cx="18.15" cy="18.15" r="3" fill="#4EB3D0"/><circle cx="5.85" cy="18.15" r="3" fill="#E0553D"/><circle cx="5.85" cy="5.85" r="3" fill="#F0B33A"/></svg>מתוך תוצרי משרד החינוך</span>
     <span class="count" id="count"></span>
@@ -226,6 +317,13 @@ footer{margin-top:48px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:
   <main id="main"></main>
   <p class="empty" id="empty" hidden>לא נמצאו פריטים. נסו מילה אחרת.</p>
 
+
+  <aside class="fwin" id="fwin" role="dialog" aria-labelledby="fwinT" hidden>
+    <div class="fwin-h" id="fwinH"><h2 id="fwinT">5 המיומנויות במיקוד לתשפ"ז-תשפ"ח</h2>
+      <button type="button" class="dlg-x" id="fwinX" aria-label="סגירת הטבלה"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <table><tbody id="fwinB"></tbody></table>
+    <p class="fwin-n">לפי רוב השולחנות בסדנת המנהלים, 20.10.2026. הסדר בכל שורה אלפביתי ואינו דירוג.<br>התנהלות ומודעות חברתית: איחוד של התנהלות חברתית ומודעות חברתית.</p>
+  </aside>
 
   <dialog id="about" aria-labelledby="about-title">
     <div class="dlg" dir="rtl">
@@ -247,6 +345,17 @@ footer{margin-top:48px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:
 
 <script>
 const SNAPSHOT = __DATA__;
+const STEPS = __STEPS__;
+// יכולת ליבה שמופיעה גם במיומנות אחרת מציגה את אותם היגדים
+for(const [to,from] of Object.entries(STEPS.alias||{})){
+  const S=STEPS.skills[to.split(".")[0]], F=STEPS.skills[from.split(".")[0]];
+  for(const b of STEPS.bands) if(F[b.id]&&F[b.id][from]) (S[b.id]=S[b.id]||{})[to]=F[b.id][from];
+}
+// 5 מיומנויות במיקוד לכל העיר ו-5 לכל שלב גיל. הנתונים ב-data/focus.json, לא בגיליון
+const FOCUS = __FOCUS__;
+// כוכב: בפתיחה על המיומנויות של כל העיר, ואחרי בחירה על אלה של השלב. ירוק: רק אחרי בחירה
+const starred=id=>FOCUS.stages.find(x=>x.id===(state.stage||"all")).items.includes(id);
+const inFocus=id=>{ const s=FOCUS.stages.find(x=>x.id===state.stage); return !!s&&s.items.includes(id); };
 const PUB = "https://docs.google.com/spreadsheets/d/e/2PACX-1vR3q0A13VyyvmdSKnnE-K9FVctvWY18xzu9Wj1VewceOxGvq1wg2_DaYOHmsl2FjCJmfxWjqyTaAb8C/pub?single=true&output=csv&gid=";
 const GIDS = {items:1, rels:2, sources:3};
 const CORE_SOURCE = "דמות הבוגר - משרד החינוך";
@@ -254,7 +363,7 @@ const MAIN_TYPES = new Set(["מיומנות","ערך ליבה","כשירות מ�
 const VALUE_TYPES = new Set(["ערך ליבה","ערך משלים"]);
 
 let DB, byId, kids, relsOf;
-const state = {q:"", kind:"all", core:false, cat:"", open:null, flash:null, defOpen:{}};
+const state = {q:"", core:false, cat:"", open:null, flash:null, defOpen:{}, band:STEPS.defaultBand, steps:false, stage:null};
 const CAT_LABEL = {S00:"מושג מפתח", V00:"ערכי ליבה", C10:"אתגרי המאה ה-21", C30:"כשירויות הפמ\"ע", C00:"מושגי מפתח", C50:"Skills Builder", C60:"OECD", C90:"ערכי בינה מלאכותית"};
 // הכותרת (אשכול) והסינון לפי אשכול מוסתרים זמנית כדי לא לקבע את המנהלים לפני הגדרת האשכולות. להחזרה: true
 const SHOW_CLUSTERS=false;
@@ -292,7 +401,7 @@ function meta(it){
   p.push(rc===1?"קשר אחד":`${rc} קשרים`);
   return p.join(" · ");
 }
-const kindOK=it=>(state.kind==="all"||(state.kind==="value")===isVal(it))&&(!state.core||it.catalog===CORE_SOURCE);
+const kindOK=it=>!state.core||it.catalog===CORE_SOURCE;
 function matches(it){
   if(!kindOK(it)) return false;
   if(state.cat && catOf(it)!==state.cat) return false;
@@ -300,11 +409,14 @@ function matches(it){
   return [it,...desc(it.id)].some(i=>(i.name+" "+i.definition+" "+i.id+" "+(i.aka||"")).toLowerCase().includes(state.q));
 }
 
+const STAR='<svg class="star" fill="#f6b21b" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.6 1.1 6.45L12 17.45 6.2 20.5l1.1-6.45-4.7-4.6 6.5-.95z"/></svg>';
+const FOCUS_TAG=`<span class="focus-tag" title="במיקוד לתשפ&quot;ז-תשפ&quot;ח, בהתאם לבחירת המנהלים בסדנה שהתקיימה בתאריך 20.10.2026">${STAR}<span class="sr">במיקוד</span></span>`;
 function tileHTML(it){
-  return `<button type="button" class="tile${isVal(it)?" value":""}${isMoe(it)?" moe":""}" data-id="${esc(it.id)}"${isMoe(it)?' title="מתוך תוצרי משרד החינוך"':""}>
+  return `<button type="button" class="tile${inFocus(it.id)?" focus":""}${starred(it.id)?" starred":""}${isVal(it)?" value":""}${isMoe(it)?" moe":""}" data-id="${esc(it.id)}"${isMoe(it)?' title="מתוך תוצרי משרד החינוך"':""}>
     ${isMoe(it)?MOE_ICO:""}
     ${SHOW_CLUSTERS?`<span class="t-top"><span class="t-cat">${esc(catName(catOf(it)))}</span></span>`:""}
     <span class="t-name">${esc(it.name)}</span>
+    ${starred(it.id)?FOCUS_TAG:""}
     <p class="t-def">${esc(it.definition)}</p>
   </button>`;
 }
@@ -342,18 +454,44 @@ function kidHTML(k){
     ${sub.length?`<ul class="sub-kids">${sub.map(s=>`<li id="k-${esc(s.id)}">${esc(s.name)}${s.definition?`: ${esc(s.definition)}`:""}</li>`).join("")}</ul>`:""}
   </details></li>`;
 }
+// מטריצת ההיגדים: שורה לכל יכולת ליבה, עמודה לכל רמת בשלות. הנתונים ב-data/steps.json
+// לא לכל מיומנות יש היגדים לכל שלב גיל, ובאוריינות לשונית גבולות הגיל הראשונים שונים (bandNames)
+const bandsOf=id=>STEPS.bands.filter(b=>STEPS.skills[id][b.id]).map(b=>({id:b.id,name:((STEPS.bandNames||{})[id]||{})[b.id]||b.name}));
+const bandFor=id=>STEPS.skills[id][state.band]?state.band:STEPS.defaultBand;
+const abilitiesOf=id=>(kids.get(id)||[]).flatMap(k=>[k,...(kids.get(k.id)||[])]);
+function matrixHTML(it){
+  const rows=STEPS.skills[it.id][bandFor(it.id)], T=STEPS.target;
+  const tag='<span class="goal-tag">יעד השכבה</span>';
+  return `<table class="mx"><thead><tr><th scope="col" class="c0">יכולת ליבה</th>${STEPS.levels.map((l,i)=>`<th scope="col"${i===T?' class="goal"':""}>${i===T?tag+"<br>":""}${esc(l)}</th>`).join("")}</tr></thead>
+    <tbody>${abilitiesOf(it.id).filter(k=>rows[k.id]).map(k=>`<tr id="k-${esc(k.id)}"${state.flash===k.id?' class="flash"':""}>
+      <th scope="row" class="ab"><b>${esc(k.name)}</b>${k.definition?`<details><summary>מה זה כולל?</summary><p>${esc(k.definition)}</p></details>`:""}</th>
+      ${rows[k.id].map((c,i)=>`<td${i===T?' class="goal"':""}><span class="lv">${esc(STEPS.levels[i])}${i===T?tag:""}</span><ul class="st">${c.map(s=>`<li>${esc(s)}</li>`).join("")}</ul></td>`).join("")}
+    </tr>`).join("")}</tbody></table>`;
+}
+function stepsHTML(it){
+  return `<div class="mx-head"><div><p class="o-lbl" id="bandLbl">היגדי צעד לפי שלב גיל</p>
+      <div class="bands" role="group" aria-labelledby="bandLbl">${bandsOf(it.id).map(b=>`<button type="button" class="band" data-band="${b.id}" aria-pressed="${b.id===bandFor(it.id)}">${esc(b.name)}</button>`).join("")}</div></div></div>
+    <div class="mx-box" id="mx" aria-live="polite">${matrixHTML(it)}</div>
+    <p class="mx-note">ההיגדים הם הצעה של הרשות. כל בית ספר יכול להתאים אותם או לכתוב משלו.</p>`;
+}
+// אייקון אחיד להיגדי צעד: אותו מקום ואותו ציור בכל כרטיסייה שיש לה היגדים
+function stepsIcon(on){
+  const l=on?"סגירת היגדי הצעד":"היגדי צעד לפי שלב גיל";
+  return `<span class="tip"><button type="button" class="steps-ico" id="stepsBtn" aria-expanded="${on}" aria-label="${l}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 20h-5v-5h-5v-5H6V5H3"/></svg></button><span class="tip-b" aria-hidden="true">${l}</span></span>`;
+}
 function openHTML(it){
-  const k=kids.get(it.id)||[];
+  const k=kids.get(it.id)||[], hasSteps=!!STEPS.skills[it.id], showSteps=hasSteps&&state.steps;
   const first=(it.src||"").split(",")[0].trim(), doc=DB.sources[first];
   const src=[`<span class="o-src">מקור: ${esc(doc?doc.name:it.catalog)}${it.page?`, עמ' ${esc(it.page)}`:""}</span>`];
   if(it.link) src.push(`<a href="${esc(it.link)}" target="_blank" rel="noopener">להרחבה</a>`);
   if(doc&&doc.link&&doc.link!==it.link) src.push(`<a href="${esc(doc.link)}" target="_blank" rel="noopener">למסמך המקור</a>`);
-  return `<article class="open${isMoe(it)?" moe":""}" id="open" data-id="${esc(it.id)}" aria-labelledby="o-title">
+  return `<article class="open${isMoe(it)?" moe":""}${showSteps?" wide":""}" id="open" data-id="${esc(it.id)}" aria-labelledby="o-title">
     <div class="o-top"><span>${SHOW_CLUSTERS?esc(catName(catOf(it))):""}${isMoe(it)?`<span class="o-moe">${MOE_ICO}מתוך תוצרי משרד החינוך</span>`:""}</span>
-      <button type="button" class="o-close" data-close aria-label="סגירה"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-    <h2 id="o-title">${esc(it.name)}</h2>
+      <span class="o-acts">${hasSteps?stepsIcon(showSteps):""}<button type="button" class="o-close" data-close aria-label="סגירה"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6 6 18"/></svg></button></span></div>
+    <h2 id="o-title">${esc(it.name)}${starred(it.id)?FOCUS_TAG:""}</h2>
     <p class="o-def">${esc(it.definition)}</p>
-    ${k.length?`<div><p class="o-lbl">${kidsWord(it)} · לחצו לפירוט</p><ul class="kids">${k.map(kidHTML).join("")}</ul></div>`:""}
+    ${showSteps||!k.length?"":`<div><p class="o-lbl">${kidsWord(it)} · לחצו לפירוט</p><ul class="kids">${k.map(kidHTML).join("")}</ul></div>`}
+    ${showSteps?stepsHTML(it):""}
     ${(it.aka||it.notes||src.length)?`<details class="more"><summary>מידע נוסף</summary>
       ${it.aka?`<p class="o-aka">שמות נוספים: ${esc(it.aka.split(";").map(s=>s.trim()).join(", "))}</p>`:""}
       ${it.notes?`<p class="o-note">${esc(noCodes(it.notes))}</p>`:""}
@@ -385,6 +523,7 @@ function render(){
   document.getElementById("empty").hidden=shown.length>0||!!openIt;
   document.getElementById("count").textContent=`${shown.length} מתוך ${mains.length}`;
   renderCats(mains);
+  renderFocus();
 }
 function renderCats(mains){
   const order=[], n={};
@@ -399,6 +538,28 @@ function renderCats(mains){
     order.map(c=>`<button type="button" class="cat" data-cat="${esc(c)}" aria-pressed="${state.cat===c}">${esc(catName(c))} <small>${n[c]}</small></button>`).join("");
 }
 
+// שורות הטבלה: מיומנויות שמוצגות יחד (FOCUS.joined) מקבלות שורה אחת, וכל חלק בשם פותח את הכרטיסייה שלו
+function focusRows(s){
+  const used=new Set(), rows=[];
+  (FOCUS.joined||[]).forEach(j=>{ if(j.parts.every(p=>s.items.includes(p.id)&&byId.has(p.id))){ j.parts.forEach(p=>used.add(p.id)); rows.push(j); } });
+  s.items.forEach(id=>{ if(!used.has(id)&&byId.has(id)) rows.push(byId.get(id)); });
+  return rows.sort((a,b)=>a.name.localeCompare(b.name,"he"));
+}
+// שלב גיל: צובע בירוק את המיומנויות שבמיקוד, והטבלה מציגה את כל העיר ואת כל השלבים
+function renderFocus(){
+  document.getElementById("stages").innerHTML=FOCUS.stages.map(s=>`<button type="button" class="stage" data-stage="${s.id}" aria-pressed="${s.id===state.stage}">${esc(s.name)}</button>`).join("");
+  document.getElementById("fwinB").innerHTML=FOCUS.stages.map(s=>`<tr${s.id===state.stage?' class="on"':""}><th scope="row"><button type="button" class="f-stage" data-stage="${s.id}">${esc(s.name)}</button></th><td><ul class="f-list">${
+    focusRows(s).map(r=>`<li>${r.parts?`<span class="f-skill f-join">${r.parts.map(p=>`<button type="button" data-go="${esc(p.id)}" title="${esc(byId.get(p.id).name)}" aria-label="${esc(byId.get(p.id).name)}">${esc(p.text)}</button>`).join(" ")}</span>`:`<button type="button" class="f-skill" data-go="${esc(r.id)}">${esc(r.name)}</button>`}</li>`).join("")}${s.full?"":'<li class="f-part">יושלם</li>'}</ul></td></tr>`).join("");
+}
+function setStage(id){
+  state.stage=(state.stage===id)?null:id;
+  render();
+}
+function toggleFwin(show){
+  const w=document.getElementById("fwin"), b=document.getElementById("fwinBtn");
+  w.hidden=!show; b.setAttribute("aria-expanded",show);
+  if(show) document.getElementById("fwinX").focus({preventScroll:true}); else b.focus({preventScroll:true});
+}
 const REDUCED=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 const pageRect=el=>{const r=el.getBoundingClientRect(); return {x:r.left+scrollX,y:r.top+scrollY,w:r.width,h:r.height};};
 function snapshotRects(focusId){
@@ -443,13 +604,20 @@ function keepVisible(el){
 function openItem(id){
   const top=topOf(id); if(!top) return;
   const before=snapshotRects(top.id);
-  state.open=top.id; state.flash=(id!==top.id)?id:null;
-  if(!matches(top)){ state.q=""; document.getElementById("q").value=""; state.cat=""; state.kind="all"; state.core=false; syncKind(); }
+  state.open=top.id; state.steps=false; state.flash=(id!==top.id)?id:null;
+  if(!matches(top)){ state.q=""; document.getElementById("q").value=""; state.cat=""; state.core=false; }
   render();
   const el=document.getElementById("open");
   if(el){ keepVisible(el); flipFrom(before); el.querySelector(".o-close").focus({preventScroll:true}); }
   if(state.flash){ const f=document.getElementById("k-"+state.flash); if(f) setTimeout(()=>f.scrollIntoView({block:"center",behavior:"smooth"}),500); }
   try{ history.replaceState(null,"","#"+top.id); }catch(e){}
+}
+// ההיגדים נפתחים רק בלחיצה. כל פתיחה של כרטיסייה מתחילה מהתצוגה הפשוטה
+function toggleSteps(){
+  const before=snapshotRects(null); before.delete(state.open);
+  state.steps=!state.steps; state.flash=null; render();
+  keepVisible(document.getElementById("open")); flipFrom(before);
+  document.getElementById("stepsBtn").focus({preventScroll:true});
 }
 function closeItem(){
   const id=state.open; const before=snapshotRects(id); state.open=null; state.flash=null; render();
@@ -458,20 +626,30 @@ function closeItem(){
   if(t){ keepVisible(t); flipFrom(before); t.focus({preventScroll:true}); }
 }
 document.addEventListener("toggle",e=>{ if(e.target.classList&&e.target.classList.contains("gdef")) state.defOpen[e.target.dataset.def]=e.target.open; },true);
-function syncKind(){ document.querySelectorAll(".pill[data-kind]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.kind===state.kind)); }
 
 document.addEventListener("click",e=>{
   const db=e.target.closest("[data-defbtn]"); if(db){ const id=db.dataset.defbtn, open=!state.defOpen[id]; state.defOpen[id]=open; db.setAttribute("aria-expanded",open); const pn=document.getElementById("def-"+id); if(pn) pn.hidden=!open; return; }
+  const sg=e.target.closest("[data-stage]"); if(sg){ const id=sg.dataset.stage, cls=sg.className; setStage(id); const n=document.querySelector(`.${cls}[data-stage="${id}"]`); if(n) n.focus({preventScroll:true}); return; }
+  if(e.target.closest("#fwinBtn")){ toggleFwin(document.getElementById("fwin").hidden); return; }
+  if(e.target.closest("#fwinX")){ toggleFwin(false); return; }
   const t=e.target.closest(".tile"); if(t){ openItem(t.dataset.id); return; }
-  const g=e.target.closest("[data-go]"); if(g){ openItem(g.dataset.go); return; }
+  const g=e.target.closest("[data-go]"); if(g){ if(innerWidth<=620&&g.closest("#fwin")) toggleFwin(false); openItem(g.dataset.go); return; }
   if(e.target.closest("[data-close]")){ closeItem(); return; }
-  const p=e.target.closest(".pill"); if(p){ state.kind=p.dataset.kind; syncKind();
-    if(state.cat && !DB.items.some(i=>MAIN_TYPES.has(i.type)&&catOf(i)===state.cat&&kindOK(i))) state.cat="";
-    render(); return; }
+  if(e.target.closest("#stepsBtn")){ toggleSteps(); return; }
+  const bd=e.target.closest("[data-band]"); if(bd){ state.band=bd.dataset.band; state.flash=null; document.querySelectorAll("[data-band]").forEach(b=>b.setAttribute("aria-pressed",b===bd)); document.getElementById("mx").innerHTML=matrixHTML(byId.get(state.open)); return; }
   if(e.target.closest("#catBtn")){ toggleCats(); return; }
   const c=e.target.closest(".cat"); if(c){ state.cat=(c.dataset.cat===state.cat)?"":c.dataset.cat; toggleCats(false); render(); return; }
   if(!e.target.closest("#cats")) toggleCats(false);
 });
+// גרירת החלון הצף מהכותרת
+(function(){
+  const w=document.getElementById("fwin"), h=document.getElementById("fwinH"); let d=null;
+  h.addEventListener("pointerdown",e=>{ if(e.target.closest("button")||innerWidth<=620) return; const r=w.getBoundingClientRect(); d={x:e.clientX-r.left,y:e.clientY-r.top}; h.setPointerCapture(e.pointerId); });
+  h.addEventListener("pointermove",e=>{ if(!d) return; const r=w.getBoundingClientRect();
+    w.style.inset="auto"; w.style.left=Math.max(8,Math.min(innerWidth-r.width-8,e.clientX-d.x))+"px"; w.style.top=Math.max(8,Math.min(innerHeight-r.height-8,e.clientY-d.y))+"px"; });
+  ["pointerup","pointercancel"].forEach(t=>h.addEventListener(t,()=>{ d=null; }));
+  addEventListener("resize",()=>{ w.style.cssText=""; });
+})();
 function toggleCats(force){
   const p=document.getElementById("cats"), b=document.getElementById("catBtn");
   const show=force===undefined?p.hidden:force;
@@ -479,6 +657,7 @@ function toggleCats(force){
 }
 document.addEventListener("keydown",e=>{
   if(e.key!=="Escape"||dlg.open) return;
+  if(document.getElementById("fwin").contains(document.activeElement)){ toggleFwin(false); return; }
   const p=document.getElementById("cats");
   if(!p.hidden){ toggleCats(false); document.getElementById("catBtn").focus(); return; }
   if(state.open) closeItem();
